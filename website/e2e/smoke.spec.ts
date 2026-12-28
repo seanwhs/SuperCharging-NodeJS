@@ -67,6 +67,10 @@ test.describe('key experiences', () => {
     await expect(frame.getByText('AeroDesk Sandbox Console')).toBeVisible({ timeout: 15000 });
     await expect(frame.getByText('SL101').first()).toBeVisible({ timeout: 15000 });
 
+    await frame.getByPlaceholder('e.g. Maya Tan').fill('Maya Tan');
+    await frame.getByRole('button', { name: 'Confirm booking' }).click();
+    await expect(frame.getByText('1/186 seats taken')).toBeVisible();
+
     await page.getByRole('button', { name: /reset \/ sandbox state/i }).click();
     // After the reset handshake the sandbox still renders its header.
     await expect(frame.getByText('AeroDesk Sandbox Console')).toBeVisible({ timeout: 15000 });

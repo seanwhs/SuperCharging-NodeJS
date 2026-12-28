@@ -80,7 +80,7 @@ export async function getFlights(): Promise<Flight[]> {
 }
 
 export async function getBookings(): Promise<Booking[]> {
-  const bookings = await withStores<Booking[]>('readonly', (bookings) => bookings.getAll());
+  const bookings = await withStores<Booking[]>('readonly', (_flights, bookings) => bookings.getAll());
   return bookings.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
