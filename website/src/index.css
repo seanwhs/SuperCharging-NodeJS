@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 174 47% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 174 47% 12%;
+    --primary: 174 71% 26%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 96% 59%;
+    --secondary-foreground: 174 47% 12%;
+    --muted: 174 20% 94%;
+    --muted-foreground: 174 15% 38%;
+    --accent: 174 25% 92%;
+    --accent-foreground: 174 47% 12%;
+    --destructive: 8 74% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 174 20% 86%;
+    --input: 174 20% 80%;
+    --ring: 174 71% 26%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 180 30% 7%;
+    --foreground: 174 25% 92%;
+    --card: 180 25% 10%;
+    --card-foreground: 174 25% 92%;
+    --primary: 172 60% 45%;
+    --primary-foreground: 180 40% 6%;
+    --secondary: 42 90% 55%;
+    --secondary-foreground: 180 40% 6%;
+    --muted: 180 20% 16%;
+    --muted-foreground: 174 15% 68%;
+    --accent: 180 20% 18%;
+    --accent-foreground: 174 25% 92%;
+    --destructive: 8 80% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 180 18% 22%;
+    --input: 180 18% 26%;
+    --ring: 172 60% 45%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Rendered document styling (.prose-book) — Word-reader-friendly      */
+/* typography tuned for long technical markdown.                       */
+/* ------------------------------------------------------------------ */
+
+.prose-book {
+  @apply text-[15px] leading-7;
+}
+
+.prose-book > * + * {
+  @apply mt-5;
+}
+
+.prose-book h1 {
+  @apply mt-10 text-3xl font-bold tracking-tight;
+}
+
+.prose-book h2 {
+  @apply mt-10 border-b pb-2 text-2xl font-semibold tracking-tight;
+}
+
+.prose-book h3 {
+  @apply mt-8 text-xl font-semibold;
+}
+
+.prose-book h4 {
+  @apply mt-6 text-lg font-semibold;
+}
+
+.prose-book p {
+  @apply text-foreground/90;
+}
+
+.prose-book a {
+  @apply font-medium text-primary underline underline-offset-4;
+}
+
+.prose-book strong {
+  @apply font-semibold;
+}
+
+.prose-book ul {
+  @apply list-disc space-y-1.5 pl-6;
+}
+
+.prose-book ol {
+  @apply list-decimal space-y-1.5 pl-6;
+}
+
+.prose-book li::marker {
+  @apply text-primary;
+}
+
+.prose-book blockquote {
+  @apply rounded-r-md border-l-4 border-primary bg-primary/5 px-5 py-3 font-normal not-italic;
+}
+
+.prose-book blockquote p {
+  @apply m-0;
+}
+
+.prose-book code {
+  @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[13px];
+}
+
+.prose-book pre {
+  @apply overflow-x-auto rounded-lg bg-slate-950 p-4;
+}
+
+.prose-book pre code {
+  @apply bg-transparent p-0 text-[13px] leading-6 text-slate-100;
+}
+
+.prose-book table {
+  @apply block w-full overflow-x-auto border-collapse text-sm;
+}
+
+.prose-book th {
+  @apply border bg-muted/60 px-3 py-2 text-left font-semibold;
+}
+
+.prose-book td {
+  @apply border px-3 py-2 align-top;
+}
+
+.prose-book hr {
+  @apply my-8 border-border;
+}
+
+.prose-book img {
+  @apply mx-auto rounded-lg border;
+}
+
+/* ------------------------------------------------------------------ */
+/* Rigor sections — :::applied and :::deep fences render as            */
+/* <div data-rigor="…">; visibility follows <body data-rigor="…">.     */
+/* ------------------------------------------------------------------ */
+
+[data-rigor='applied'],
+[data-rigor='deep'] {
+  @apply my-6 rounded-lg border p-4;
+}
+
+[data-rigor='applied'] {
+  @apply border-emerald-600/40 bg-emerald-500/5;
+}
+
+[data-rigor='deep'] {
+  @apply border-indigo-600/40 bg-indigo-500/5;
+}
+
+[data-rigor='applied'] > div:first-child::before {
+  content: 'Applied / Simulation';
+  @apply mb-2 block text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400;
+}
+
+[data-rigor='deep'] > div:first-child::before {
+  content: 'Deep-Dive / Formal';
+  @apply mb-2 block text-xs font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-400;
+}
+
+body[data-rigor='standard'] [data-rigor='applied'],
+body[data-rigor='standard'] [data-rigor='deep'] {
+  @apply hidden;
+}
+
+body[data-rigor='applied'] [data-rigor='deep'] {
+  @apply hidden;
+}
+
+body[data-rigor='deep'] [data-rigor='applied'] {
+  @apply block;
+}

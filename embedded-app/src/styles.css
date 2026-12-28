@@ -1,0 +1,25 @@
+/* Minimal, self-contained styles for the embedded sandbox console.
+   The bundle lives inside the portal's iframe, so it ships its own tiny
+   stylesheet instead of Tailwind to keep the payload small. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #0f172a;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+select {
+  font-family: inherit;
+}

@@ -1,0 +1,96 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            website/package-lock.json
+            embedded-app/package-lock.json
+
+      # ---- install (locked) ----
+      - name: Install dependencies
+        run: |
+          npm ci --prefix app --no-audit --no-fund
+          npm ci --prefix embedded-app --no-audit --no-fund
+          npm ci --prefix website --no-audit --no-fund
+
+      # ---- gates: audit, typecheck, lint, tests ----
+      - name: Repository audit
+        run: node scripts/audit/audit-repo.mjs
+
+      - name: Typecheck
+        run: |
+          npm --prefix app run typecheck
+          npm --prefix embedded-app run typecheck
+          npm --prefix website run typecheck
+
+      - name: Lint
+        run: |
+          npm --prefix app run lint
+          npm --prefix embedded-app run lint
+          npm --prefix website run lint
+
+      - name: App tests (Vitest + Supertest)
+        run: npm --prefix app run test
+
+      - name: Website tests (Vitest + RTL)
+        run: npm --prefix website run test
+
+      # ---- builds ----
+      - name: Build reference app
+        run: npm --prefix app run build
+
+      - name: Build embedded sandbox (relative base → website/public/app)
+        run: npm --prefix embedded-app run build
+
+      - name: Build portal with GitHub Pages base
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
+        run: |
+          npm --prefix website run build
+          test -f website/dist/404.html || { echo "404.html missing"; exit 1; }
+          # Documents and downloads are committed under website/public/content
+          # and are copied into dist by Vite automatically.
+
+      # ---- e2e smoke (headless chromium) ----
+      - name: E2E smoke tests
+        run: |
+          npx --prefix website playwright install chromium --with-deps
+          npm --prefix website run e2e
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

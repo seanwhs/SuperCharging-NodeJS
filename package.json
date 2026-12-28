@@ -1,0 +1,21 @@
+{
+  "name": "supercharging-nodejs-ecosystem",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Educational ecosystem: Node.js + Express + Sequelize main book, workbook, tutorials, training kit, reference API, and React 19 + TypeScript + 3D learning portal.",
+  "license": "MIT",
+  "scripts": {
+    "install:all": "npm --prefix app install && npm --prefix embedded-app install && npm --prefix website install",
+    "build:app": "npm --prefix app run build",
+    "build:demo": "npm --prefix embedded-app run build",
+    "build:web": "npm --prefix website run build",
+    "build:all": "npm run build:app && npm run build:demo && npm run build:web",
+    "typecheck": "npm --prefix app run typecheck && npm --prefix embedded-app run typecheck && npm --prefix website run typecheck",
+    "lint": "npm --prefix app run lint && npm --prefix embedded-app run lint && npm --prefix website run lint",
+    "test:app": "npm --prefix app run test",
+    "test:web": "npm --prefix website run test",
+    "test:e2e": "npm --prefix website run e2e",
+    "test:all": "npm run test:app && npm run test:web",
+    "audit": "node scripts/audit/audit-repo.mjs"
+  }
+}

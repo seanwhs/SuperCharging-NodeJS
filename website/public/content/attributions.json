@@ -1,0 +1,65 @@
+{
+  "manifest": "sn-content-attributions-v1",
+  "project": "Supercharging Node.js Applications — Draft Edition",
+  "maintainer": "Sean Wong",
+  "licenses": {
+    "code": "MIT",
+    "text-and-figures": "CC BY-SA 4.0"
+  },
+  "policy": "No third-party fonts, images, audio, video, or 3D model files are bundled. Every figure, dataset, and 3D object below is course-original; synthetic datasets are labeled illustrative sample data in the text.",
+  "media": [
+    {
+      "id": "figures-ascii",
+      "description": "All book/tutorial ASCII figures (event-loop contract, layer map, middleware pipeline, schema diagrams, shutdown sequence)",
+      "kind": "diagram",
+      "author": "course-original (Sean Wong)",
+      "license": "CC BY-SA 4.0",
+      "source": "authored for this project"
+    },
+    {
+      "id": "sample-data",
+      "description": "Airlines, airports, airplanes, flights, prices, and seeded bookings (3 airlines, 9 airports, 18 flights)",
+      "kind": "dataset",
+      "author": "course-original (Sean Wong)",
+      "license": "CC BY-SA 4.0",
+      "note": "illustrative sample data — invented operators, not real companies"
+    },
+    {
+      "id": "event-loop-3d-scene",
+      "description": "Procedurally generated three.js geometry (torus loop, sphere queues, stacked boxes) in the portal simulator",
+      "kind": "3d-asset",
+      "author": "course-original (Sean Wong)",
+      "license": "MIT",
+      "source": "generated in website/src/three/EventLoop3D.tsx — no imported model files"
+    },
+    {
+      "id": "portal-design-tokens",
+      "description": "Color palette and card/chip layout language of the learning portal",
+      "kind": "design",
+      "author": "course-original (Sean Wong)",
+      "license": "CC BY-SA 4.0",
+      "note": "inspired in spirit by level-chip navigation patterns common to education portals; no visual assets copied"
+    },
+    {
+      "id": "favicon",
+      "description": "Inline SVG favicon (teal rounded square, mango N glyph)",
+      "kind": "icon",
+      "author": "course-original (Sean Wong)",
+      "license": "CC BY-SA 4.0",
+      "source": "data URI in website/index.html"
+    },
+    {
+      "id": "further-reading",
+      "description": "Four external Node.js titles listed by name only in Appendix B — NOT redistributed, quoted, or embedded",
+      "kind": "reference",
+      "author": "their respective authors/publishers",
+      "license": "all rights reserved by their owners",
+      "note": "titles only; no content reproduced"
+    }
+  ],
+  "documentPipeline": {
+    "pandoc": "GPL-2.0-or-later — markdown to docx conversion",
+    "libreoffice": "MPL-2.0 — docx to pdf conversion",
+    "note": "conversion pipelines are external tools, not redistributed content"
+  }
+}
