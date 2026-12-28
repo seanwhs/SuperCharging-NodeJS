@@ -76,6 +76,8 @@ jobs:
 
       # ---- e2e smoke (headless chromium) ----
       - name: E2E smoke tests
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
         run: |
           npx --prefix website playwright install chromium --with-deps
           npm --prefix website run e2e

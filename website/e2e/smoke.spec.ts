@@ -7,7 +7,8 @@ import { test, expect, type Page } from '@playwright/test';
  * page errors occur anywhere.
  */
 
-const routes = ['/', '/read', '/read/tutorial-00', '/downloads', '/live-demo', '/simulator', '/assessments', '/library'];
+// Relative paths, so they resolve under the base path in baseURL.
+const routes = ['./', './read', './read/tutorial-00', './downloads', './live-demo', './simulator', './assessments', './library'];
 
 async function collectErrors(page: Page): Promise<{ console: string[]; page: string[] }> {
   const errors = { console: [] as string[], page: [] as string[] };
@@ -33,23 +34,23 @@ test.describe('portal routes', () => {
 
 test.describe('key experiences', () => {
   test('home shows the Draft Edition hero and study map', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Supercharging Node.js');
     await expect(page.getByText('Draft Edition').first()).toBeVisible();
     await expect(page.getByRole('table')).toBeVisible();
   });
 
   test('reader lists the catalog and a document renders markdown', async ({ page }) => {
-    await page.goto('/read');
+    await page.goto('./read');
     await expect(page.getByText('Main Book — Supercharging Node.js Applications')).toBeVisible();
-    await page.goto('/read/tutorial-00');
+    await page.goto('./read/tutorial-00');
     const article = page.getByRole('article');
     await expect(article.getByRole('heading', { name: /Part 00 — Introduction & Architecture/i })).toBeVisible();
     await expect(article.locator('table').first()).toBeVisible();
   });
 
   test('downloads page exposes the artifact links', async ({ page }) => {
-    await page.goto('/downloads');
+    await page.goto('./downloads');
     await expect(page.getByRole('heading', { name: 'Downloads' })).toBeVisible();
     const pdfLink = page.locator('a[href*="main-book.pdf"]');
     await expect(pdfLink).toBeVisible();
@@ -58,7 +59,7 @@ test.describe('key experiences', () => {
   });
 
   test('embedded sandbox loads, seeds flights, and resets', async ({ page }) => {
-    await page.goto('/live-demo');
+    await page.goto('./live-demo');
     await expect(page.getByRole('heading', { name: /Live Demo — AeroDesk Sandbox/i })).toBeVisible();
     await expect(page.getByText('Running in client-side sandbox mode')).toBeVisible();
 
@@ -72,7 +73,7 @@ test.describe('key experiences', () => {
   });
 
   test('3D simulator mounts a WebGL canvas and logs task execution', async ({ page }) => {
-    await page.goto('/simulator');
+    await page.goto('./simulator');
     const canvas = page.locator('canvas').first();
     await expect(canvas).toBeVisible({ timeout: 20000 });
     await page.getByRole('button', { name: /Promise\.then \(microtask\)/i }).click();
@@ -82,7 +83,7 @@ test.describe('key experiences', () => {
   });
 
   test('assessments quiz scores and explains', async ({ page }) => {
-    await page.goto('/assessments');
+    await page.goto('./assessments');
     await page.getByLabel(/scope/i).selectOption('01');
     const firstRadio = page.locator('input[type="radio"]').first();
     await firstRadio.waitFor();
@@ -98,7 +99,7 @@ test.describe('key experiences', () => {
   });
 
   test('library validates an unsupported upload inline', async ({ page }) => {
-    await page.goto('/library');
+    await page.goto('./library');
     await page.setInputFiles('input[type="file"]', {
       name: 'blocked.exe',
       mimeType: 'application/x-msdownload',
@@ -110,13 +111,13 @@ test.describe('key experiences', () => {
 
 test.describe('SPA fallback', () => {
   test('unknown client route renders the 404 page', async ({ page }) => {
-    await page.goto('/definitely-not-a-route');
+    await page.goto('./definitely-not-a-route');
     await expect(page.getByRole('heading', { name: /404 — off the flight plan/i })).toBeVisible();
   });
 
   test('dist/404.html exists for GitHub Pages deep-link fallback', async ({ page }) => {
     // Served by vite preview for any unmatched path; the React app decides.
-    const response = await page.goto('/also-not-a-route');
+    const response = await page.goto('./also-not-a-route');
     expect(response?.status()).toBeLessThan(400);
     await expect(page.getByText(/off the flight plan/i)).toBeVisible();
   });
